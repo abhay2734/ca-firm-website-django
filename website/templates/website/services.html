@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Services | {{ site_setting.firm_name|default:"Prateeksha Bhandarkar & Associates" }}
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+<section class="page-header py-5 bg-light">
+    <div class="container">
+        <h1 class="fw-bold text-center">Our Services</h1>
+        <p class="text-center text-muted mt-2">
+            Professional solutions tailored to your business and compliance needs
+        </p>
+    </div>
+</section>
+
+<!-- =========================
+     SERVICES LIST
+========================= -->
+<section class="services-section py-5">
+    <div class="container">
+
+        <!-- CENTER LAST ROW -->
+        <div class="row g-4 justify-content-center">
+
+            {% for service in services %}
+                <div class="col-md-6 col-lg-4 d-flex">
+
+                    <!-- CARD (CLICKABLE WITHOUT SIZE CHANGE) -->
+                    <div class="card h-100 shadow-sm service-card w-100"
+                         style="cursor:pointer;"
+                         onclick="window.location.href='{% url 'website:service_detail' service.slug %}'">
+
+                        {% if service.image %}
+                            <div class="service-image-wrapper">
+                                <img
+                                    src="{{ service.image.url }}"
+                                    alt="{{ service.name }}"
+                                    loading="lazy">
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-semibold">
+                                {{ service.name }}
+                            </h5>
+
+                            <p class="card-text text-muted">
+                                {{ service.short_description|truncatewords:25 }}
+                            </p>
+
+                            <div class="mt-auto d-flex gap-2">
+                                <a
+                                    href="{% url 'website:service_detail' service.slug %}"
+                                    class="btn btn-outline-primary btn-sm"
+                                    onclick="event.stopPropagation();">
+                                    Read More
+                                </a>
+
+                                <a
+                                    href="{% url 'website:home' %}?service={{ service.name|urlencode }}#contact"
+                                    class="btn btn-primary btn-sm"
+                                    onclick="event.stopPropagation();">
+                                    Enquire Now
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+<!-- =========================
+     SERVICE-->

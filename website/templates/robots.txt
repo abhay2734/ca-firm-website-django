@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Block admin area
+Disallow: /admin/
+
+# Sitemap location
+Sitemap: /sitemap.xml
