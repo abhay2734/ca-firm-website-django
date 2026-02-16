@@ -22,51 +22,22 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.views.generic import TemplateView
-from django.contrib.sitemaps.views import sitemap
-
-from website.sitemaps import StaticViewSitemap, ServiceSitemap
-
-sitemaps = {
-    "static": StaticViewSitemap,
-    "services": ServiceSitemap,
-}
 
 urlpatterns = [
+
+    # Admin Panel
     path("admin/", admin.site.urls),
 
-    # Website app
+    # Website App (API Only)
     path("", include("website.urls")),
 
-    # robots.txt (SEO)
-    path(
-        "robots.txt",
-        TemplateView.as_view(
-            template_name="robots.txt",
-            content_type="text/plain"
-        ),
-    ),
-
-    # sitemap.xml (SEO)
-    path(
-        "sitemap.xml",
-        sitemap,
-        {"sitemaps": sitemaps},
-        name="django.contrib.sitemaps.views.sitemap",
-    ),
 ]
 
 # --------------------------------------------------
-# MEDIA FILES (LOCAL ONLY)
+# MEDIA FILES (LOCAL DEVELOPMENT ONLY)
 # --------------------------------------------------
 if settings.DEBUG:
     urlpatterns += static(
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT
     )
-
-# --------------------------------------------------
-# CUSTOM ERROR HANDLERS
-# --------------------------------------------------
-handler404 = "website.views.custom_404"
-handler500 = "website.views.custom_500"

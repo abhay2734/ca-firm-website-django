@@ -1,7 +1,7 @@
 from django.contrib import admin
-
 from .models import (
     SiteSetting,
+    HeroSlide,
     About,
     Service,
     Industry,
@@ -30,7 +30,6 @@ class SiteSettingAdmin(admin.ModelAdmin):
                 "fields": (
                     "firm_name",
                     "tagline",
-                    "hero_image",
                 )
             },
         ),
@@ -40,7 +39,7 @@ class SiteSettingAdmin(admin.ModelAdmin):
                 "description": (
                     "Upload logo and favicon used across the website.<br>"
                     "<strong>Logo:</strong> Square PNG/JPG (~200x200).<br>"
-                    "<strong>Favicon:</strong> ICO or PNG (32x32 or 48x48)."
+                    "<strong>Favicon:</strong> ICO/PNG (32x32 or 48x48)."
                 ),
                 "fields": (
                     "logo_image",
@@ -56,6 +55,7 @@ class SiteSettingAdmin(admin.ModelAdmin):
                     "phone_primary",
                     "phone_secondary",
                     "whatsapp_number",
+                    "linkedin_url", 
                 )
             },
         ),
@@ -65,18 +65,35 @@ class SiteSettingAdmin(admin.ModelAdmin):
                 "fields": (
                     "address",
                     "working_hours",
+                    "google_map_embed_url",
                 )
             },
         ),
     )
 
     def has_add_permission(self, request):
-        # Allow only ONE SiteSetting record
         return not SiteSetting.objects.exists()
 
     def has_delete_permission(self, request, obj=None):
-        # Prevent accidental deletion of site settings
         return False
+
+
+# --------------------------------------------------
+# HERO SLIDER
+# --------------------------------------------------
+
+@admin.register(HeroSlide)
+class HeroSlideAdmin(admin.ModelAdmin):
+    list_editable = ("display_order", "is_active")
+
+    list_display = (
+        "title",
+        "display_order",
+        "is_active",
+    )
+
+    list_filter = ("is_active",)
+    ordering = ("display_order",)
 
 
 # --------------------------------------------------
@@ -89,7 +106,7 @@ class AboutAdmin(admin.ModelAdmin):
 
 
 # --------------------------------------------------
-# SERVICES
+# SERVICES (Slug Protected)
 # --------------------------------------------------
 
 @admin.register(Service)
@@ -103,8 +120,9 @@ class ServiceAdmin(admin.ModelAdmin):
     )
 
     list_filter = (
-        "is_active",
-        "created_at",
+    "is_active",
+    "created_at",
+    "display_order",
     )
 
     search_fields = (
@@ -113,19 +131,22 @@ class ServiceAdmin(admin.ModelAdmin):
         "full_description",
     )
 
-    prepopulated_fields = {
-        "slug": ("name",)
-    }
-
     ordering = (
         "display_order",
         "name",
     )
 
     readonly_fields = (
+        "slug",
         "created_at",
         "updated_at",
     )
+
+    def get_readonly_fields(self, request, obj=None):
+        # Slug editable only during creation
+        if obj:
+            return self.readonly_fields
+        return ("created_at", "updated_at")
 
 
 # --------------------------------------------------
@@ -140,9 +161,7 @@ class IndustryAdmin(admin.ModelAdmin):
         "is_active",
     )
 
-    list_filter = (
-        "is_active",
-    )
+    list_filter = ("is_active",)
 
     search_fields = (
         "name",
@@ -154,28 +173,6 @@ class IndustryAdmin(admin.ModelAdmin):
         "name",
     )
 
-    fieldsets = (
-        (
-            "Industry Information",
-            {
-                "fields": (
-                    "name",
-                    "description",
-                    "icon",
-                )
-            },
-        ),
-        (
-            "Display Settings",
-            {
-                "fields": (
-                    "display_order",
-                    "is_active",
-                )
-            },
-        ),
-    )
-
 
 # --------------------------------------------------
 # CONTACT MESSAGES (FULLY READ-ONLY)
@@ -183,11 +180,13 @@ class IndustryAdmin(admin.ModelAdmin):
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
+    list_select_related = ("service",)
     list_display = (
         "name",
         "email",
         "phone",
         "service",
+        "ip_address",
         "created_at",
     )
 
@@ -200,7 +199,7 @@ class ContactMessageAdmin(admin.ModelAdmin):
         "name",
         "email",
         "phone",
-        "service",
+        "service__name",
         "message",
     )
 
@@ -210,19 +209,17 @@ class ContactMessageAdmin(admin.ModelAdmin):
         "phone",
         "service",
         "message",
+        "ip_address",
         "created_at",
     )
 
     ordering = ("-created_at",)
 
     def has_add_permission(self, request):
-        # Messages should only be created from frontend
         return False
 
     def has_change_permission(self, request, obj=None):
-        # Prevent editing of submitted messages
         return False
 
     def has_delete_permission(self, request, obj=None):
-        # Prevent deletion of messages
         return False

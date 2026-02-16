@@ -1,13 +1,5 @@
 Django>=4.2,<5.0
-
-# MySQL connectivity
-PyMySQL>=1.1.0
-
-# Environment variables
-python-dotenv>=1.0.0
-
-# WSGI server for production (AWS / EC2)
-gunicorn>=21.2.0
-
-# Image handling (required for ImageField)
-Pillow>=10.0.0
+djangorestframework
+PyMySQL
+python-dotenv
+Pillow

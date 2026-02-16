@@ -1,0 +1,610 @@
+/* =========================
+   GLOBAL
+========================= */
+
+:root {
+    --primary-color: #0b2c4d;
+    --secondary-color: #0b2c4d;
+    --light-bg: #f8f9fa;
+    --dark-text: #212529;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--dark-text);
+    background-color: #ffffff;
+    line-height: 1.6; /* slightly tighter */
+}
+
+/* =========================
+   INFO BAR TEXT COLOR
+========================= */
+
+.bg-white.border-bottom {
+    color: var(--primary-color);
+}
+
+.bg-white.border-bottom strong,
+.bg-white.border-bottom small,
+.bg-white.border-bottom i {
+    color: var(--primary-color);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background-color: var(--primary-color) !important;
+}
+
+.navbar-brand {
+    font-size: 1.05rem;
+    letter-spacing: 0.3px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #ffffff !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    text-decoration: underline;
+}
+
+.dropdown-menu {
+    border-radius: 6px;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-nav .dropdown-menu {
+    left: auto;
+    right: 0;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    padding: 3.8rem 0; /* reduced from 5.5rem */
+}
+
+section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.3rem;
+}
+
+.bg-light {
+    background-color: var(--light-bg) !important;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-section {
+    position: relative;
+    height: 75vh; /* reduced */
+    min-height: 520px; /* reduced */
+    overflow: hidden;
+    padding-top: 0;
+
+    
+    border-top: 4px solid var(--primary-color);
+    border-bottom: 4px solid var(--primary-color);
+}
+
+#home {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* FORCE HEIGHT FOR BOOTSTRAP CAROUSEL */
+.hero-section .carousel,
+.hero-section .carousel-inner,
+.hero-section .carousel-item {
+    height: 100%;
+}
+
+/* HERO IMAGE */
+.hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background-color: #000;
+}
+
+.carousel-caption {
+    bottom: 18%;
+}
+
+.carousel-caption h1 {
+    color: #ffffff;
+    font-size: 2.6rem; /* slightly reduced */
+    font-weight: 700;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.carousel-caption p {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* OVERLAY ABOVE SLIDER */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.hero-overlay h1 {
+    font-size: 2.8rem; /* reduced */
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 6px 14px rgba(0, 0, 0, 0.85);
+}
+
+.hero-overlay p {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 6px 14px rgba(0, 0, 0, 0.85);
+}
+
+.hero-overlay .hero-text-box {
+    pointer-events: auto;
+}
+
+/* =========================
+   SECTION DIVIDER
+========================= */
+
+.section-divider {
+    height: 30px; /* reduced */
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.12),
+        rgba(0, 0, 0, 0)
+    );
+}
+
+/* =========================
+   SECTION BOX
+========================= */
+
+.section-box,
+.industries-outer-box {
+    border: 2px solid rgba(11, 44, 77, 0.35);
+    border-radius: 16px;
+    padding: 2rem; /* reduced */
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.section-box:hover,
+.industries-outer-box:hover {
+    border-color: rgba(11, 72, 135, 0.85);
+    box-shadow:
+        0 0 0 4px rgba(11, 72, 135, 0.35),
+        0 12px 24px rgba(11, 72, 135, 0.4);
+}
+
+#about p {
+    color:  var(--primary-color);        /* slightly darker navy */
+    font-weight: 500;      /* thicker text */
+    letter-spacing: 0.2px; /* subtle improvement */
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* =========================
+   SERVICES – LIST PAGE IMAGE
+========================= */
+
+.service-image-wrapper {
+    width: 100%;
+    height: 190px; /* reduced */
+    overflow: hidden;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.service-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================
+   SERVICE DETAIL – IMAGE
+========================= */
+
+.service-detail-image {
+    width: 100%;
+    height: 310px; /* reduced */
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.service-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================
+   INDUSTRIES
+========================= */
+
+.industry-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 18px; /* reduced */
+    display: flex;
+    gap: 12px;
+    height: 100%;
+    border: 2px solid rgba(11, 44, 77, 0.35);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.industry-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(11, 72, 135, 1);
+    box-shadow:
+        0 8px 20px rgba(11, 72, 135, 0.3),
+        0 0 0 2px rgba(11, 72, 135, 0.25);
+}
+
+.industry-icon {
+    width: 95px; /* reduced */
+    height: 95px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 2px solid rgba(11, 44, 77, 0.9);
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.industry-icon img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* =========================
+   INDUSTRIES SUBTEXT COLOR
+========================= */
+
+#industries .text-muted {
+    color: var(--primary-color) !important;
+    font-weight: 500;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+#contact .row {
+    align-items: stretch;
+}
+
+#contact .col-md-6 {
+    display: flex;
+}
+
+#contact .col-md-6 > .card {
+    flex: 1;
+}
+
+/* =========================
+   FORMS & BUTTONS
+========================= */
+
+form label {
+    font-weight: 500;
+}
+
+form .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.15rem rgba(11, 44, 77, 0.25);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 3rem; /* reduced */
+    font-size: 0.9rem;
+}
+
+footer ul li {
+    margin-bottom: 0.35rem;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   WHATSAPP FLOAT
+========================= */
+
+.whatsapp-float-left {
+    position: fixed;
+    bottom: 20px; /* reduced */
+    left: 20px;
+    width: 52px; /* reduced */
+    height: 52px;
+    background-color: #25D366;
+    color: #ffffff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 26px; /* reduced */
+    line-height: 52px;
+    z-index: 99999;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: auto;
+        min-height: 0;
+        padding-top: 140px;
+    }
+
+    .hero-section .carousel,
+    .hero-section .carousel-inner,
+    .hero-section .carousel-item {
+        height: auto;
+    }
+
+    .hero-bg-image {
+        height: auto;
+        max-height: 60vh;
+        object-fit: contain;
+        background-color: #000;
+    }
+
+    .hero-overlay h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .industry-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* =========================
+   NAVBAR DROPDOWN HOVER
+========================= */
+
+@media (min-width: 992px) {
+    .navbar .dropdown:hover > .dropdown-menu {
+        display: block;
+    }
+}
+
+.dropdown-caret {
+    font-size: 0.6rem;
+    margin-top: 1px;
+    opacity: 0.85;
+}
+
+/* =========================
+   NAVBAR DROPDOWN COLOR
+========================= */
+
+.navbar .dropdown-menu {
+    background-color: var(--primary-color);
+}
+
+.navbar .dropdown-menu .dropdown-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.navbar .dropdown-menu .dropdown-item {
+    color: #ffffff;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover {
+    background-color: #081f36;
+    color: #ffffff;
+}
+
+/* =========================
+   CONTACT SUBTEXT
+========================= */
+
+#contact .text-muted {
+    color: var(--primary-color) !important;
+    font-weight: 500;
+}
+
+/* =========================
+   SERVICES SECTION TEXT
+========================= */
+
+#services h2,
+#services h5,
+#services p {
+    color: var(--primary-color);
+}
+
+#services .text-muted {
+    color: #06213a !important;  /* slightly darker navy */
+    font-weight: 500;
+}
+
+/* =========================
+   SERVICE DETAIL TEXT COLOR
+========================= */
+
+/* Main header section */
+.bg-light h1,
+.bg-light p,
+.bg-light .lead {
+    color: var(--primary-color) !important;
+}
+
+/* Service overview section */
+.service-content,
+.service-content p,
+.service-content li,
+.service-content h1,
+.service-content h2,
+.service-content h3,
+.service-content h4 {
+    color: var(--primary-color) !important;
+}
+
+/* Sidebar cards */
+.card h5,
+.card h6,
+.card p,
+.card a {
+    color: var(--primary-color);
+}
+
+/* Override muted text inside service page */
+.service-content .text-muted,
+.bg-light .text-muted,
+.card .text-muted {
+    color: #06213a !important; /* slightly darker navy */
+}
+
+/* =========================
+   FORCE PRIMARY BUTTON NAVY
+========================= */
+
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #081f36 !important;
+    border-color: #081f36 !important;
+}
+
+/* =========================
+   OUTLINE PRIMARY NAVY
+========================= */
+
+.btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+/* =========================
+   CONTACT DARK CARD CLEAN
+========================= */
+
+.contact-dark-card {
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    color: #ffffff;
+    box-shadow: none;   /* remove layered effect */
+}
+
+.contact-dark-card h5,
+.contact-dark-card p,
+.contact-dark-card strong {
+    color: #ffffff;
+}
+
+/* =========================
+   CONTACT FORM CARD STYLING
+========================= */
+
+#contact .card:first-child {
+    border: 2px solid var(--primary-color);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#contact .card:first-child:hover {
+    box-shadow:
+        0 0 0 3px rgba(11, 44, 77, 0.25),
+        0 12px 25px rgba(11, 44, 77, 0.3);
+    transform: translateY(-4px);
+}
+
+/* =========================
+   SERVICES CARD HOVER EFFECT
+========================= */
+
+.service-card {
+    border: 2px solid var(--primary-color);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.service-card:hover {
+    box-shadow:
+        0 0 0 4px rgba(11, 44, 77, 0.25),
+        0 18px 35px rgba(11, 44, 77, 0.35);
+    transform: translateY(-6px);
+}
+
+/* =========================
+   SERVICE IMAGE DIVIDER
+========================= */
+
+.service-image-wrapper {
+    border-bottom: 1px solid rgba(11, 44, 77, 0.6);
+}
